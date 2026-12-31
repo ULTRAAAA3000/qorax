@@ -157,7 +157,16 @@ export function SiteFooterExpanded({ lang = "uk" }: { lang?: Locale }) {
           <p className="text-xs text-[var(--text-tertiary)]">
             © {new Date().getFullYear()} Qorax. {t.rights}
           </p>
-          <p className="text-xs text-[var(--text-tertiary)] font-mono">{t.madeIn}</p>
+          <p className="text-xs text-[var(--text-tertiary)] font-mono">
+            <a
+              href="https://gladnod.cc"
+              className="hover:text-[var(--text-primary)] transition-colors"
+            >
+              Cookie consent by Gladnod
+            </a>
+            {" · "}
+            {t.madeIn}
+          </p>
         </div>
       </div>
     </footer>
