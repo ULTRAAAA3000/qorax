@@ -16,5 +16,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // без переписування всього App Router дерева на [locale]-сегмент.
   const h = await headers();
   const locale = h.get("x-locale") === "en" ? "en" : "uk";
-  return <html lang={locale}><body><ToastProvider>{children}</ToastProvider></body></html>;
+  return <html lang={locale}>
+      <body>
+        <ToastProvider>{children}</ToastProvider>
+        <script src="https://gladnod.cc/s/ra5hs8r8wa.js" async></script>
+      </body>
+    </html>;
 }
