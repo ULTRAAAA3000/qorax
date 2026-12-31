@@ -17,9 +17,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const h = await headers();
   const locale = h.get("x-locale") === "en" ? "en" : "uk";
   return <html lang={locale}>
+      <head>
+        {/* Gladnod consent banner: must stay first in <head>, no async/defer, so it can hold back trackers. */}
+        <script src="https://gladnod.cc/s/ra5hs8r8wa.js"></script>
+      </head>
       <body>
         <ToastProvider>{children}</ToastProvider>
-        <script src="https://gladnod.cc/s/ra5hs8r8wa.js" async></script>
       </body>
     </html>;
 }
